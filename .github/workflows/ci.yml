@@ -40,7 +40,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
           cache: npm
@@ -127,7 +127,7 @@ jobs:
           fixture_paths=()
           while IFS= read -r fixture; do fixture_paths+=("$fixture"); done < "$RUNNER_TEMP/jl-native-fixture-paths"
           cargo run --locked --manifest-path src-tauri/Cargo.toml --bin native_audio_qualification -- "${fixture_paths[@]}"
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         if: github.event_name == 'pull_request' && (github.head_ref == 'feature/513-shared-native-playback' || (github.head_ref == 'fix/441-windows-reveal' && matrix.name != 'macOS Apple Silicon'))
         with:
           node-version: 24
@@ -271,7 +271,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           submodules: true
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
           cache: npm
